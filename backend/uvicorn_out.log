@@ -1,0 +1,178 @@
+INFO:     127.0.0.1:58434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58436 - "GET /roles/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58437 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58439 - "OPTIONS /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58440 - "OPTIONS /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58441 - "OPTIONS /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58442 - "OPTIONS /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58443 - "OPTIONS /documents/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58444 - "OPTIONS /files/c2f25357-ef19-4e02-b376-c1b895590ae2/share HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58445 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58446 - "GET /documents/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58447 - "GET /folders/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58448 - "GET /roles/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58449 - "GET /notifications/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58450 - "GET /logs/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58451 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58452 - "GET /files/shared-by-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58453 - "GET /groups HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58454 - "GET /group-invitations HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58455 - "GET /sharing/by-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58456 - "GET /sharing/with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58457 - "POST /sharing/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58458 - "POST /groups HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58459 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58460 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58461 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58462 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58464 - "POST /auth/register HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:58466 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58467 - "GET /documents/5d0f1efe-727b-492c-9085-ada7b16a8e34 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58468 - "GET /folders/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58469 - "GET /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58470 - "GET /files/shared-by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58471 - "GET /sharing/by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58472 - "GET /sharing/with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58473 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58474 - "GET /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "GET /notifications/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58476 - "GET /notifications/count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58477 - "GET /files/users/search?email=arya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58478 - "GET /files/users/search?email=a HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:58479 - "GET /files/users/encryption-key?email=aryansuthar2030@gmail.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52292 - "PUT /auth/encryption-keys HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:52293 - "POST /documents/upload HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:52294 - "POST /documents/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59483 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59484 - "GET /documents/714f6cf0-5bc8-4c1c-95d3-c2467601fefb/raw HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59485 - "DELETE /documents/714f6cf0-5bc8-4c1c-95d3-c2467601fefb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54562 - "GET /documents/714f6cf0-5bc8-4c1c-95d3-c2467601fefb HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54563 - "GET /documents/009f2736-364f-4a0d-b941-b599da23f931/raw HTTP/1.1" 404 Not Found
+ INFO:     127.0.0.1:54937 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54939 - "OPTIONS /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54940 - "OPTIONS /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54941 - "OPTIONS /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54942 - "OPTIONS /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54943 - "OPTIONS /documents/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54944 - "OPTIONS /files/f0ff63aa-3cfa-4457-a9d7-c7deebd6fd8b/share HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54945 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54946 - "GET /documents/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54947 - "GET /folders/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54948 - "GET /roles/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54949 - "GET /notifications/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54950 - "GET /logs/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54951 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54952 - "GET /files/shared-by-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54953 - "GET /groups HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54954 - "GET /group-invitations HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54955 - "GET /sharing/by-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54956 - "GET /sharing/with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54957 - "POST /sharing/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54958 - "POST /groups HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54959 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54960 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54961 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54962 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54964 - "POST /auth/register HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:54966 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54967 - "GET /documents/eb251ee8-660c-4ecf-91af-286378d00b93 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54968 - "GET /folders/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54969 - "GET /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54970 - "GET /files/shared-by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54971 - "GET /sharing/by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54972 - "GET /sharing/with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54973 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54974 - "GET /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54975 - "GET /notifications/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54976 - "GET /notifications/count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54977 - "GET /files/users/search?email=arya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54978 - "GET /files/users/search?email=a HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:54979 - "GET /files/users/encryption-key?email=aryansuthar2030@gmail.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54980 - "PUT /auth/encryption-keys HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:54981 - "POST /documents/upload HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:54982 - "POST /documents/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54984 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54985 - "GET /documents/c4866062-e5da-4d30-ad39-92171dd6765f/raw HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54986 - "DELETE /documents/c4866062-e5da-4d30-ad39-92171dd6765f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58839 - "GET /documents/c4866062-e5da-4d30-ad39-92171dd6765f HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58840 - "GET /documents/1a6bec01-8aa0-4ddb-87f9-91df96d3a4d8/raw HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58842 - "POST /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58843 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58844 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58845 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:58846 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:58847 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58848 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:58849 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58850 - "GET /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58851 - "GET /group-invitations?status=PENDING HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58852 - "POST /group-invitations/a73bb2f8-073c-4fcb-97f9-e62d1c981b16/accept HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:58853 - "POST /group-invitations/00000000-0000-0000-0000-000000000000/accept HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58854 - "POST /group-invitations/a73bb2f8-073c-4fcb-97f9-e62d1c981b16/accept HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60959 - "POST /group-invitations/a73bb2f8-073c-4fcb-97f9-e62d1c981b16/accept HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:60960 - "POST /group-invitations/50978ec4-8059-4bf9-a987-2dcc18bf915a/reject HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60961 - "POST /group-invitations/50978ec4-8059-4bf9-a987-2dcc18bf915a/reject HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:60962 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "GET /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60966 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60967 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60968 - "GET /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60969 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60970 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:60971 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60972 - "GET /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60973 - "GET /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60974 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60975 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60976 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/6519b724-c7cd-4491-90fd-516ab8e8c650 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60978 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60979 - "GET /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60980 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60981 - "POST /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60982 - "GET /group-invitations?status=PENDING HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60983 - "POST /group-invitations/c02a5629-9c46-40b0-ba5b-31de873e397d/accept HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60984 - "GET /group-invitations?status=PENDING HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60985 - "POST /group-invitations/67350615-8c99-42e7-8b58-0947527c5490/accept HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60986 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/f79f89a2-dce2-4aef-9766-7ee854329f69 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60987 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/49d68585-57a5-4a97-a9ad-224781d71733 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60988 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/6519b724-c7cd-4491-90fd-516ab8e8c650 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60989 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60990 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/49d68585-57a5-4a97-a9ad-224781d71733 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:60991 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d/members/6519b724-c7cd-4491-90fd-516ab8e8c650 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60992 - "DELETE /groups/0eb18d7b-8b31-487d-87eb-bb7f9856251d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51672 - "OPTIONS /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51673 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51672 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61549 - "OPTIONS /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "OPTIONS /auth/encryption-keys HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "PUT /auth/encryption-keys HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "OPTIONS /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "OPTIONS /folders/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61549 - "GET /folders/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61580 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61633 - "OPTIONS /documents/e174d149-cb9a-47c3-bc7b-131d71a64fdb/password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61633 - "POST /documents/e174d149-cb9a-47c3-bc7b-131d71a64fdb/password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61634 - "POST /documents/e174d149-cb9a-47c3-bc7b-131d71a64fdb/password HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:61634 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61658 - "OPTIONS /documents/e174d149-cb9a-47c3-bc7b-131d71a64fdb/unlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61658 - "POST /documents/e174d149-cb9a-47c3-bc7b-131d71a64fdb/unlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59514 - "GET /documents/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59516 - "GET /documents/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59516 - "GET /documents/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59517 - "GET /folders/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59518 - "GET /files/shared-by-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59519 - "GET /files/shared-with-me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59520 - "GET /notifications/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59624 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59628 - "PUT /auth/encryption-keys HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59628 - "GET /documents/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59628 - "GET /folders/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62298 - "OPTIONS /files/shared-by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62299 - "OPTIONS /files/shared-by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62299 - "GET /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62298 - "GET /files/shared-by-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62299 - "GET /files/shared-with-me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62298 - "GET /files/shared-by-me HTTP/1.1" 200 OK

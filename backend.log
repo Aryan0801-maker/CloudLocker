@@ -1,0 +1,1364 @@
+INFO:     Started server process [3832]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63432 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/raw HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63435 - "GET /groups/89d4310f-916a-41a4-bae7-75bac84b2e73/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63436 - "GET /groups/088a934d-15b2-4414-8a1a-c1bb35f12a33/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62645 - "POST /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62647 - "GET /groups HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62648 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62649 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62650 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62651 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62653 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62654 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62655 - "GET /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62656 - "GET /group-invitations?status=PENDING HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\group_invitations_router.py", line 36, in accept_invitation_endpoint
+    return await respond_to_invitation(user_id, invitation_id, accept=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 404, in respond_to_invitation
+    .execute()
+     ~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62657 - "POST /group-invitations/None/accept HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62658 - "POST /group-invitations/00000000-0000-0000-0000-000000000000/accept HTTP/1.1" 404 Not Found
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\group_invitations_router.py", line 36, in accept_invitation_endpoint
+    return await respond_to_invitation(user_id, invitation_id, accept=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 404, in respond_to_invitation
+    .execute()
+     ~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62659 - "POST /group-invitations/None/accept HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\group_invitations_router.py", line 36, in accept_invitation_endpoint
+    return await respond_to_invitation(user_id, invitation_id, accept=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 404, in respond_to_invitation
+    .execute()
+     ~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62660 - "POST /group-invitations/None/accept HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\group_invitations_router.py", line 45, in reject_invitation_endpoint
+    return await respond_to_invitation(user_id, invitation_id, accept=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 404, in respond_to_invitation
+    .execute()
+     ~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62661 - "POST /group-invitations/None/reject HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\group_invitations_router.py", line 45, in reject_invitation_endpoint
+    return await respond_to_invitation(user_id, invitation_id, accept=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 404, in respond_to_invitation
+    .execute()
+     ~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62662 - "POST /group-invitations/None/reject HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62663 - "GET /groups HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 93, in list_members_endpoint
+    return await list_group_members(user_id, group_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 270, in list_group_members
+    await _require_membership(user_id, group_id)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62664 - "GET /groups/None/members HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 108, in invite_member_endpoint
+    return await invite_member(user_id, group_id, request.email)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 290, in invite_member
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62665 - "POST /groups/None/invite HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62666 - "GET /groups HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 84, in get_group_endpoint
+    return await get_group_detail(user_id, group_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 240, in get_group_detail
+    group, my_role = await _require_membership(user_id, group_id)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62667 - "GET /groups/None HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 145, in share_file_to_group_endpoint
+    return await share_file_with_group(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 568, in share_file_with_group
+    group, _my_role = await _require_membership(user_id, group_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62668 - "POST /groups/None/files HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 145, in share_file_to_group_endpoint
+    return await share_file_with_group(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 568, in share_file_with_group
+    group, _my_role = await _require_membership(user_id, group_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62669 - "POST /groups/None/files HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 133, in receive
+    raise EndOfStream from None
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 145, in share_file_to_group_endpoint
+    return await share_file_with_group(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 568, in share_file_with_group
+    group, _my_role = await _require_membership(user_id, group_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62670 - "POST /groups/None/files HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 131, in get_group_files_endpoint
+    return await get_group_files(user_id, group_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 632, in get_group_files
+    await _require_membership(user_id, group_id)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62671 - "GET /groups/None/files HTTP/1.1" 500 Internal Server Error
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 131, in get_group_files_endpoint
+    return await get_group_files(user_id, group_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 632, in get_group_files
+    await _require_membership(user_id, group_id)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62672 - "GET /groups/None/files HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62673 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62674 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62675 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 163, in remove_member_endpoint
+    return await remove_member_from_group(user_id, group_id, member_user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 507, in remove_member_from_group
+    g_res = supabase.table('share_groups').select('id').eq('id', group_id).eq('owner_id', owner_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62676 - "DELETE /groups/None/members/6519b724-c7cd-4491-90fd-516ab8e8c650 HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62677 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 118, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\anyio\streams\memory.py", line 111, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\main.py", line 38, in dispatch
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\file_sharing\groups_router.py", line 131, in get_group_files_endpoint
+    return await get_group_files(user_id, group_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 632, in get_group_files
+    await _require_membership(user_id, group_id)
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 44, in _require_membership
+    group = await _get_group_row(group_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\app\services\group_service.py", line 32, in _get_group_row
+    res = supabase.table('share_groups').select('*').eq('id', group_id).execute()
+  File "C:\Users\ARYAN\.gemini\antigravity\scratch\digital-locker\backend\venv\Lib\site-packages\postgrest\_sync\request_builder.py", line 96, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type uuid: "None"', 'code': '22P02', 'hint': None, 'details': None}
+INFO:     127.0.0.1:62678 - "GET /groups/None/files HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:62679 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54329 - "POST /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54331 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54332 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54333 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:54334 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54335 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54336 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:54337 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54338 - "GET /group-invitations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54339 - "GET /group-invitations?status=PENDING HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54340 - "POST /group-invitations/2b33aad4-7aab-469c-8b81-2de25e07f081/accept HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:54341 - "POST /group-invitations/00000000-0000-0000-0000-000000000000/accept HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54342 - "POST /group-invitations/2b33aad4-7aab-469c-8b81-2de25e07f081/accept HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54343 - "POST /group-invitations/2b33aad4-7aab-469c-8b81-2de25e07f081/accept HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:54344 - "POST /group-invitations/f6563853-20d7-4003-b379-0df8cbb9dd57/reject HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54345 - "POST /group-invitations/f6563853-20d7-4003-b379-0df8cbb9dd57/reject HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:54346 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54347 - "GET /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/members HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54348 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/invite HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:54349 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54350 - "GET /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:54351 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55063 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:55064 - "POST /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55065 - "GET /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55066 - "GET /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55067 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55069 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55070 - "DELETE /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/members/6519b724-c7cd-4491-90fd-516ab8e8c650 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55071 - "GET /files/307a76dd-972b-4c8a-b539-ef5066ce81e1/permissions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55072 - "GET /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145/files HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55073 - "GET /groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55074 - "DELETE /groups/991223bd-dca2-4bca-a1a5-9ffa49d53145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63092 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63100 - "GET /health HTTP/1.1" 200 OK
